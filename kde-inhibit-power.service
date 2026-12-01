@@ -1,0 +1,13 @@
+[Unit]
+Description=KDE inhibition-based power profile rules
+Documentation=https://github.com/KDE/powerdevil
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u %h/.local/libexec/kde-inhibit-power/daemon.py --config=%h/.config/kde-inhibit-power/config.toml
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
