@@ -1,0 +1,53 @@
+# Applied only while at least one KDE inhibition exists and no higher-level
+# application/reason rule matches. "none" means leave the user's base profile alone.
+default_profile = "none"
+
+# Only used to break ties between rules with the same rule priority.
+[profile_priority]
+performance = 20
+"power-saver" = 10
+none = 0
+
+# Application rules always outrank reason rules, regardless of priority.
+# KDE's "who" value is supplied by the application, so verify it in the journal.
+[[application_rules]]
+name = "Folding@home"
+match = "Folding"
+match_type = "contains"
+profile = "power-saver"
+lact_profile = "powersave"
+priority = 100
+
+# Some Folding@home builds may identify the inhibitor as FAHClient instead.
+[[application_rules]]
+name = "Folding@home client (FAHClient)"
+match = "FAHClient"
+match_type = "contains"
+profile = "power-saver"
+lact_profile = "powersave"
+priority = 100
+
+[[application_rules]]
+name = "Folding@home client (fah-client)"
+match = "fah-client"
+match_type = "contains"
+profile = "power-saver"
+lact_profile = "powersave"
+priority = 100
+
+# KDE's "why" value is free-form text. These are substring matches, not
+# standardized activity categories. The actual text must contain these words.
+[[reason_rules]]
+name = "Game"
+match = "game"
+match_type = "contains"
+profile = "performance"
+lact_profile = "gaming"
+priority = 100
+
+[[reason_rules]]
+name = "Video playback (low priority)"
+match = "video"
+match_type = "contains"
+profile = "power-saver"
+priority = 10
