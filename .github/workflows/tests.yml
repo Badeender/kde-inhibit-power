@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          # Fetch branch refs as well as history so checkout doesn't depend
+          # on the runner being able to fetch an unadvertised commit SHA.
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
