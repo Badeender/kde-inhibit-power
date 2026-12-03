@@ -20,9 +20,13 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        env:
+          # This repository uses SHA-256 Git object IDs. Make checkout
+          # initialize its local repository with the matching object format.
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: init.defaultObjectFormat
+          GIT_CONFIG_VALUE_0: sha256
         with:
-          # Fetch branch refs as well as history so checkout doesn't depend
-          # on the runner being able to fetch an unadvertised commit SHA.
           fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@v5
